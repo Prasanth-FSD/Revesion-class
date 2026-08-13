@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prasanth Go To Dmart</title>
+</head>
+<body>
+    <h1>Prasanth and Mom to Shopping the To-Do List</h1>
+    <p>Help Prasanth prepare the item of list say in Mom !!! </p>
+
+    <!-- input add the new item -->
+
+    <input 
+    type="text" 
+    id="item-input"
+     placeholder="Enter the item(e.g.,Turmeric)"
+    />
+
+    <button id="add-item">Add Item</button>
+
+    <!-- Dynami shopping list -->
+
+    <ul id="shopping-list"></ul>
+
+    <!-- Notification box of List from Mom  -->
+
+    <p id="Mom-says"> Mom says: Prasanth add the all item in a bucket </p>
+
+
+    <script>
+        // selecting the input field, button,list,P 
+
+        const inputField = document.getElementById("item-input");
+        const addButton = document.getElementById("add-item");
+        const shoppingList = document.getElementById("shopping-list");
+        const momSays = document.getElementById("Mom-says");
+
+
+        // Array to storre the shopping list item
+
+        let shoppingItems = [];
+
+        // event listener add a new item when cicking the "add-item" button
+
+        addButton.addEventListener("click", function() {
+            const newItem = inputField.value.trim();
+
+            if (newItem) {
+                //add the new item in shopping list
+                shoppingItems.push(newItem);
+
+                //create a new list item(li) and add the shopping list 
+
+                const listItem = document.createElement("li");
+                listItem.textContent = newItem;
+
+                // create the button remove the item
+                const removeButton =document.createElement("button");
+                removeButton.textContent= "Remove";
+                removeButton.style.marginLeft = "10px";
+                removeButton.addEventListener('click', function(){
+                    listItem.remove();
+                    momSays.textContent = "Mom says : GOOD nalla vela panna !!! Nee " + newItem +
+                    " list eruthu delete panita super!!!"
+                });
+
+                 const completeButton =document.createElement("button");
+                completeButton.textContent= "Mark as complete";
+                completeButton.style.marginLeft = "5px";
+                completeButton.addEventListener('click', function(){
+                    listItem.style.textDecoration = "line-through";
+                    momSays.textContent = "Mom says : GOOD nalla vela panna !!! Nee " + newItem +
+                    " list erutha things ha vagita super!!!"
+                });
+
+
+                //append button list
+                listItem.appendChild(removeButton);
+                listItem.appendChild(completeButton);
+
+                //append the new item to the shopping list
+                shoppingList.appendChild(listItem);
+
+                //clear the input field
+                inputField.value ="";
+            }
+        })
+    </script>
+</body>
+</html>

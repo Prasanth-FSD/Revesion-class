@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>suppose you have webpage where user click the button the 
+        text in a header  changes immediately </h1>
+
+        <h2 id="main-title"> hello world </h2>
+        <button id="change-title">Change Title</button>
+
+        <h3 id="own-name">prasanth</h3>
+        
+
+        <script>
+            
+            const title = document.getElementById("main-title");
+            const button= document.getElementById("change-title");
+
+            const header = document.getElementsByTagName("h1");
+            const head = document.getElementsByTagName("h3")
+
+
+            button.addEventListener("click", function (){
+                title.textContent = "welcome to Dom";
+                header[0].style.color = "red";
+                head [0].style.color ="green";
+
+            });
+        </script>
+</body>
+</html>
