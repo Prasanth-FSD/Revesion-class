@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Market To-DO</title>
+</head>
+<body>
+    <h1>MRS SHOP WELCOME TO ALL</h1>
+    <P>Need the all things Buy to Happy</P>
+
+ <!-- box open  -->
+  <input type="text"
+  id="item-input"
+  placeholder="Enter the item(eg..Turmeric)" >
+
+  <button id="Add-btn">Submit</button>
+
+  <ul 
+  id="Shopping-list"> Shopping and Happing 
+</ul>
+
+  <p id="FeedBack"> FeedBack:Thanks for the comeing in the shop  </p>
+
+
+  <script>
+
+    const inputField =document.getElementById("item-input");
+    const addButton = document.getElementById("Add-btn");
+    const shoppingList = document.getElementById("Shopping-list");
+    const feedBack = document.getElementById("FeedBack");
+
+    let shoppingLists = [];
+
+    addButton.addEventListener("click",function(){
+        const newItem =inputField.value.trim();
+
+        if(newItem){
+
+         shoppingLists.push(newItem);
+
+            const listItem = document.createElement("li");
+            listItem.textContent= newItem;
+
+
+            const removeButton = document.createElement("button");
+            removeButton.textContent= "Remove";
+            removeButton.style.marginLeft= "10px";
+            removeButton.addEventListener("click",function(){
+                listItem.remove();
+                FeedBack.textContent = "Feedback: Thanks to all " + newItem + "welcome back"
+            });
+
+                  const completeButton =document.createElement("button");
+                completeButton.textContent= "Mark as complete";
+                completeButton.style.marginLeft = "5px";
+                completeButton.addEventListener('click', function(){
+                    listTemble.style.textDecoration = "line-through";
+                    FeedBack.textContent = "Feedback: Thanks to all " + newItem + "welcome back"
+            });
+
+            listItem.appendChild(removeButton);
+            listItem.appendChild(completeButton)
+
+
+            shoppingList.appendChild(listItem);
+
+            inputField.value ="";
+        }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMI SARANAM</title>
+</head>
+<body>
+    <h1>Prasanth yathirai To-Do</h1>
+    <p> All Temble Visit in the Yathirai </p>
+
+    <input type="text" id="item-input" placeholder="Enter the Temble (eg.Pilaiyar kovil)">
+
+    <button id="Add-item">Submit </button>
+
+    <ul id="Temble-visit"></ul>
+    <p id="Feedback">Feedback: Romba Thanks sami nalla pathom </p>
+    
+</body>
+
+<script>
+
+    const inputField = document.getElementById("item-input");
+    const addButton = document.getElementById("Add-item");
+    const Temblevisit =document.getElementById("Temble-visit");
+    const Feedback = document.getElementById("Feedback");
+
+
+    let Tembles = [];
+    
+    addButton.addEventListener("click", function(){
+        const newTemble = inputField.value.trim();
+
+        if(newTemble){
+
+         Tembles.push(newTemble);
+
+         const listTemble = document.createElement("li");
+         listTemble.textContent=newTemble;
+
+
+         // create the button remove the item
+                const removeButton =document.createElement("button");
+                removeButton.textContent= "Remove";
+                removeButton.style.marginLeft = "10px";
+                removeButton.addEventListener('click', function(){
+                    listTemble.remove();
+                    Feedback.textContent = "Feedback : GOOD nalla vela panna !!! Nee " + newTemble+
+                    " list eruthu delete panita super!!!"
+                });
+
+
+
+                  const completeButton =document.createElement("button");
+                completeButton.textContent= "Mark as complete";
+                completeButton.style.marginLeft = "5px";
+                completeButton.addEventListener('click', function(){
+                    listTemble.style.textDecoration = "line-through";
+                    Feedback.textContent = "Feedback : GOOD nalla vela panna !!! Nee " + newTemble +
+                    " list erutha things ha vagita super!!!"
+                });
+
+
+
+                
+                //append button list
+                listTemble.appendChild(removeButton);
+                listTemble.appendChild(completeButton);
+
+                //append the new item to the shopping list
+                Temblevisit .appendChild(listTemble);
+
+         inputField.value ="";
+        }
+    })
+
+
+</script>
+</html>
